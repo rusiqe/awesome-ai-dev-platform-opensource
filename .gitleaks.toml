@@ -1,0 +1,19 @@
+title = "AIxBlock Gitleaks Config"
+
+[extend]
+# Use latest default rules from gitleaks
+useDefault = true
+
+[allowlist]
+# Allow listed file patterns and commits here if needed
+regexTarget = "both"
+
+# Example: allow placeholder demo key string used in templates
+[[allowlist.regexes]]
+regex = '''PLACEHOLDER_DEMO_KEY_DO_NOT_USE'''
+
+# Reduce false positives from common test fixture files
+[[allowlist.paths]]
+path = '''general-editor/.*'''
+[[allowlist.paths]]
+path = '''react-image-annotate/.*'''
